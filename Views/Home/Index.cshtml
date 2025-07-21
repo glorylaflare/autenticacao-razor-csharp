@@ -1,0 +1,55 @@
+﻿@model TelaDeLogin.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-form-side">
+            <div class="fw-bold" style="font-size:2.2rem; line-height:1.1;">Hello,</div>
+            <div class="mb-3 fw-bold" style="font-size:2.0rem;">Welcome Back!</div>
+            <form asp-action="Index" asp-controller="Home" method="post" autocomplete="off">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="Enter your email">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-2 position-relative">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control" placeholder="Enter your password" id="password" type="password">
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" tabindex="-1">
+                            <span id="togglePasswordIcon" class="bi bi-eye"></span>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-5">
+                    <a href="/home/forgot" class="form-link">Forgot your password?</a>
+                </div>
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+                </div>
+            </form>
+            <div class="mt-auto pt-3">
+                <span>Don't have an account? <a href="/home/create" class="form-link">Sign up</a></span>
+            </div>
+        </div>
+        <div class="login-image-side">
+            <img src="https://plus.unsplash.com/premium_vector-1724166735934-93301728d916?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Login Illustration" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('togglePasswordIcon');
+    togglePassword.addEventListener('click', function () {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        toggleIcon.className = type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+    });
+</script>

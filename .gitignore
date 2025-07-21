@@ -1,0 +1,84 @@
+# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Mono Auto Generated Files
+mono_crash.*
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# IIS Express
+.vs/
+*.vspscc
+*.vssscc
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# DotCover
+*.dotCover
+
+# Logs
+*.log
+
+# Publish
+publish/
+*.Publish.xml
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Test Results
+TestResults/
+*.trx
+
+# Web config transforms
+web.*.config
+
+# Azure Pipelines
+*.azurepipelines
+
+# LocalDB
+*.mdf
+*.ldf
+
+# Entity Framework
+Migrations/
+
+# Others
+*.dbmdl
+*.bak
+*.cache
+*.pdb
+*.tmp
+*.swp
+*.sln.ide
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.stackdump
